@@ -1,9 +1,11 @@
+type UserRole = "admin" | "viewer" | "editor";
 interface User {
   id: string;
   username: string;
   email: string;
   firstName: string;
   lastName: string;
+  role: UserRole;
 }
 
 const users: User[] = [
@@ -13,6 +15,7 @@ const users: User[] = [
     email: "aarav.shrestha@example.com",
     firstName: "Aarav",
     lastName: "Shrestha",
+    role: "admin",
   },
   {
     id: "usr_102",
@@ -20,6 +23,7 @@ const users: User[] = [
     email: "priya.gurung@example.com",
     firstName: "Priya",
     lastName: "Gurung",
+    role: "viewer",
   },
   {
     id: "usr_103",
@@ -27,6 +31,7 @@ const users: User[] = [
     email: "maya.chen@example.com",
     firstName: "Maya",
     lastName: "Chen",
+    role: "viewer",
   },
   {
     id: "usr_104",
@@ -34,6 +39,7 @@ const users: User[] = [
     email: "rohan.thapa@example.com",
     firstName: "Rohan",
     lastName: "Thapa",
+    role: "viewer",
   },
   {
     id: "usr_105",
@@ -41,6 +47,7 @@ const users: User[] = [
     email: "sam.miller@example.com",
     firstName: "Sam",
     lastName: "Miller",
+    role: "editor",
   },
 ];
 
@@ -49,9 +56,27 @@ users.map((user) => {
   console.log(user.username);
 });
 
-// displayinjg user based on their id
+// displaying user based on their id
 const displayUser = users.find((user) => {
- return user.id === "usr_101";
+  return user.id === "usr_101";
 });
-console.log(displayUser?`${displayUser?.firstName} ${displayUser?.lastName}`:"user not found");
+console.log(
+  displayUser
+    ? `${displayUser?.firstName} ${displayUser?.lastName}`
+    : "user not found",
+);
 
+const displayRole = (user: User) => {
+    if (user.role=="admin") {
+        return "Full Acccess"
+    } else if(user.role=="editor") {
+        return "Editorial access"
+    }else{
+        return " view only access"
+    }
+};
+
+users.forEach((user)=>{
+    console.log(user.username,displayRole(user));
+    
+})
