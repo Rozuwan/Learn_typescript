@@ -1,9 +1,8 @@
-
+import Card from "./component/Card"
 const App = () => {
-  const userName:string ="Roxuwan"
   return (
     <div>
-      <h1>Hello {userName}</h1>
+      <Card name="Roxuwan" age={22}/>
     </div>
   )
 }
