@@ -2,7 +2,7 @@ import type {User,Category} from "../types"
 
 interface UserCardProps{
     user:User;
-    categories:Category;
+    categories:Category[];
 }
 
 
